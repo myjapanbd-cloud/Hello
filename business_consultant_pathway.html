@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Consultant Career Pathway</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .current-status {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .phase {
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .phase-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            width: 45%;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+        }
+        
+        .phase:nth-child(odd) .phase-content {
+            margin-left: auto;
+            margin-right: 55%;
+        }
+        
+        .phase:nth-child(even) .phase-content {
+            margin-left: 55%;
+        }
+        
+        .phase-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .phase-title {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .phase-duration {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .skill-item {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .action-items {
+            background: #ecf0f1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .action-items h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .action-list {
+            list-style: none;
+        }
+        
+        .action-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .action-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .key-milestones {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .milestone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .milestone {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .milestone h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .phase-content {
+                width: calc(100% - 70px);
+                margin-left: 70px !important;
+                margin-right: 0 !important;
+            }
+            
+            .phase-number {
+                left: 30px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your Business Consultant Career Pathway</h1>
+            <p class="subtitle">Specializing in Japan & International Business</p>
+            <div class="current-status">Currently: 2nd Year Japanese Studies, University of Dhaka</div>
+        </div>
+
+        <div class="timeline">
+            <div class="phase">
+                <div class="phase-number">1</div>
+                <div class="phase-content">
+                    <h3 class="phase-title">Current Phase: Foundation Building</h3>
+                    <div class="phase-duration">Now - 2026 (Remaining 2 years)</div>
+                    
+                    <div class="action-items">
+                        <h4>Immediate Actions (Next 6 months):</h4>
+                        <ul class="action-list">
+                            <li>Master Japanese language (aim for JLPT N2 minimum)</li>
+                            <li>Join Japan-Bangladesh Chamber of Commerce as student member</li>
+                            <li>Start following Japanese business publications (Nikkei, Diamond)</li>
+                            <li>Connect with Japanese companies in Bangladesh</li>
+                            <li>Build LinkedIn profile focusing on Japan-Bangladesh business</li>
+                        </ul>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-item">Advanced Japanese (JLPT N2/N1)</div>
+                        <div class="skill-item">Business Japanese</div>
+                        <div class="skill-item">Cross-cultural Communication</div>
+                        <div class="skill-item">Japanese Business Etiquette</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase">
+                <div class="phase-number">2</div>
+                <div class="phase-content">
+                    <h3 class="phase-title">Early Experience & Network Building</h3>
+                    <div class="phase-duration">2025-2026 (Final undergraduate year)</div>
+                    
+                    <div class="action-items">
+                        <h4>Key Focus Areas:</h4>
+                        <ul class="action-list">
+                            <li>Secure internship at Japanese company/embassy/JETRO</li>
+                            <li>Complete thesis on Japan-Bangladesh trade relations</li>
+                            <li>Attend Japan-related business seminars and conferences</li>
+                            <li>Start freelance translation/interpretation work</li>
+                            <li>Apply for MEXT scholarship or exchange programs</li>
+                        </ul>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-item">Market Research</div>
+                        <div class="skill-item">Business Analysis</div>
+                        <div class="skill-item">Translation & Interpretation</div>
+                        <div class="skill-item">Project Management</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase">
+                <div class="phase-number">3</div>
+                <div class="phase-content">
+                    <h3 class="phase-title">Specialized Education & Skill Development</h3>
+                    <div class="phase-duration">2026-2029 (3 years)</div>
+                    
+                    <div class="action-items">
+                        <h4>Educational Path:</h4>
+                        <ul class="action-list">
+                            <li>MBA in Marketing (2026-2028) - Focus on International Business</li>
+                            <li>Development Studies degree (2027-2029) - Parallel or sequential</li>
+                            <li>Professional certifications: PMP, Six Sigma, Business Analysis</li>
+                            <li>Consider Japan exchange during MBA (Waseda, Keio, or Sophia)</li>
+                        </ul>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-item">Strategic Marketing</div>
+                        <div class="skill-item">International Trade</div>
+                        <div class="skill-item">Development Economics</div>
+                        <div class="skill-item">Financial Analysis</div>
+                        <div class="skill-item">Digital Marketing</div>
+                        <div class="skill-item">Supply Chain Management</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase">
+                <div class="phase-number">4</div>
+                <div class="phase-content">
+                    <h3 class="phase-title">Professional Experience & Specialization</h3>
+                    <div class="phase-duration">2028-2032 (4-5 years)</div>
+                    
+                    <div class="action-items">
+                        <h4>Career Building:</h4>
+                        <ul class="action-list">
+                            <li>Join consulting firm (McKinsey, BCG, Deloitte, PwC) as Business Analyst</li>
+                            <li>Or work at Japanese MNC in Bangladesh (Honda, Toyota, Uniqlo)</li>
+                            <li>Lead Japan-focused projects and client relationships</li>
+                            <li>Obtain consulting certifications (CMC, ICMCI)</li>
+                            <li>Build portfolio of successful Japan-Bangladesh business cases</li>
+                        </ul>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-item">Management Consulting</div>
+                        <div class="skill-item">Client Relationship Management</div>
+                        <div class="skill-item">Data Analytics</div>
+                        <div class="skill-item">Change Management</div>
+                        <div class="skill-item">Negotiation Skills</div>
+                        <div class="skill-item">Presentation Skills</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase">
+                <div class="phase-number">5</div>
+                <div class="phase-content">
+                    <h3 class="phase-title">Independent Consulting & Expertise</h3>
+                    <div class="phase-duration">2032+ (Long-term)</div>
+                    
+                    <div class="action-items">
+                        <h4>Establishing Your Practice:</h4>
+                        <ul class="action-list">
+                            <li>Launch independent consulting firm specializing in Japan</li>
+                            <li>Develop signature methodologies for Japan market entry</li>
+                            <li>Become thought leader through publications and speaking</li>
+                            <li>Expand to other Asian markets (Korea, Singapore, Thailand)</li>
+                            <li>Mentor next generation of Japan-focused consultants</li>
+                        </ul>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-item">Business Development</div>
+                        <div class="skill-item">Thought Leadership</div>
+                        <div class="skill-item">Team Building</div>
+                        <div class="skill-item">Strategic Partnerships</div>
+                        <div class="skill-item">Global Market Expertise</div>
+                        <div class="skill-item">Executive Coaching</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-milestones">
+            <h2>Key Success Milestones</h2>
+            <div class="milestone-grid">
+                <div class="milestone">
+                    <h4>Year 3 (2027)</h4>
+                    <p>JLPT N1 certification, 1st consulting project completed, strong professional network in Japan-Bangladesh business community</p>
+                </div>
+                <div class="milestone">
+                    <h4>Year 5 (2029)</h4>
+                    <p>MBA completed, 3+ years consulting experience, recognized expertise in Japan market entry strategies</p>
+                </div>
+                <div class="milestone">
+                    <h4>Year 8 (2032)</h4>
+                    <p>Senior consultant role, published thought leadership content, ready to launch independent practice</p>
+                </div>
+                <div class="milestone">
+                    <h4>Year 10+ (2034+)</h4>
+                    <p>Established consulting firm, regional expertise across Asia, industry recognition as Japan business expert</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-items" style="margin-top: 40px;">
+            <h4>Networking & Professional Development (Ongoing):</h4>
+            <ul class="action-list">
+                <li>Join professional associations: IMC (Institute of Management Consultants), JETRO, Japan Society</li>
+                <li>Attend Japan Business Circle events in Dhaka regularly</li>
+                <li>Maintain relationships with Japanese embassy and cultural center</li>
+                <li>Connect with Bangladeshi business leaders who work with Japan</li>
+                <li>Build relationships with other consultants specializing in Asia</li>
+                <li>Regularly visit Japan for business development and relationship building</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

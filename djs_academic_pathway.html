@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJS Academic Excellence Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .current-status {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .status-card {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .status-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .status-card p {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .improvement-plan {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .improvement-plan h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .target-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .semester-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .semester-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+        
+        .semester-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .semester-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .course-list {
+            margin: 15px 0;
+        }
+        
+        .course-item {
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        
+        .high-priority {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .medium-priority {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+        }
+        
+        .standard-priority {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .course-code {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .course-title {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        
+        .course-credits {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .strategy-section {
+            background: #ecf0f1;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .strategy-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .strategy-card h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .action-list {
+            list-style: none;
+        }
+        
+        .action-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .action-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .priority-legend {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .legend-items {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .cgpa-tracker {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .cgpa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .cgpa-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        @media (max-width: 768px) {
+            .semester-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .current-status {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your DJS Academic Excellence Strategy</h1>
+            <p class="subtitle">Strategic pathway to maximize CGPA and career preparation</p>
+        </div>
+
+        <div class="current-status">
+            <div class="status-card">
+                <h3>Current Position</h3>
+                <p>1st Year, 2nd Semester</p>
+            </div>
+            <div class="status-card">
+                <h3>Current CGPA</h3>
+                <p>3.44</p>
+            </div>
+            <div class="status-card">
+                <h3>Target CGPA</h3>
+                <p>3.75+</p>
+            </div>
+        </div>
+
+        <div class="improvement-plan">
+            <h2>CGPA Improvement Strategy</h2>
+            <div class="target-grid">
+                <div class="target-item">
+                    <h4>End of 2nd Year</h4>
+                    <p>Target: 3.60+ CGPA</p>
+                </div>
+                <div class="target-item">
+                    <h4>End of 3rd Year</h4>
+                    <p>Target: 3.70+ CGPA</p>
+                </div>
+                <div class="target-item">
+                    <h4>Graduation</h4>
+                    <p>Target: 3.75+ CGPA</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="priority-legend">
+            <h3 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Course Priority Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                    <span><strong>High Priority:</strong> Business/Career Critical</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(45deg, #f39c12, #e67e22);"></div>
+                    <span><strong>Medium Priority:</strong> Language/Cultural Skills</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                    <span><strong>Standard:</strong> Academic Foundation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="semester-grid">
+            <!-- Current Semester -->
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h3>Current: 1st Year, 2nd Semester</h3>
+                    <p>Focus: Foundation Building</p>
+                </div>
+                <div class="course-list">
+                    <div class="course-item standard-priority">
+                        <span class="course-code">JS201</span>
+                        <span class="course-title">Statistics</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS202</span>
+                        <span class="course-title">Japanese History and Civilization</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS203</span>
+                        <span class="course-title">Sociology of Japanese Society</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS204</span>
+                        <span class="course-title">Elementary Japanese Language (Part-2)</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2nd Year 3rd Semester -->
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h3>2nd Year, 3rd Semester</h3>
+                    <p>Focus: Business Foundation</p>
+                </div>
+                <div class="course-list">
+                    <div class="course-item standard-priority">
+                        <span class="course-code">JS301</span>
+                        <span class="course-title">Bangladesh Studies</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS302</span>
+                        <span class="course-title">Modernisation and Economic Development in Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS303</span>
+                        <span class="course-title">Post-elementary Japanese Language</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS304</span>
+                        <span class="course-title">Japanese Business Management and Communication</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS305</span>
+                        <span class="course-title">Social and Cultural Geography of Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS306</span>
+                        <span class="course-title">Japanese Kanji (Part-1)</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2nd Year 4th Semester -->
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h3>2nd Year, 4th Semester</h3>
+                    <p>Focus: Regional & Technology</p>
+                </div>
+                <div class="course-list">
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS401</span>
+                        <span class="course-title">Government and Politics of Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS402</span>
+                        <span class="course-title">ICT: Japan and Bangladesh</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS403</span>
+                        <span class="course-title">Intermediate Japanese Language (Part-1)</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item standard-priority">
+                        <span class="course-code">JS404</span>
+                        <span class="course-title">Sculptural Art and Architecture</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS405</span>
+                        <span class="course-title">Japanese Media</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS406</span>
+                        <span class="course-title">Japan and South Asia</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS407</span>
+                        <span class="course-title">Japanese Kanji (Part-2)</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3rd Year 5th Semester -->
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h3>3rd Year, 5th Semester</h3>
+                    <p>Focus: Bilateral Relations & Culture</p>
+                </div>
+                <div class="course-list">
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS502</span>
+                        <span class="course-title">Japan-Bangladesh Relations</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS503</span>
+                        <span class="course-title">Intermediate Japanese Language (Part-2)</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS504</span>
+                        <span class="course-title">Popular Culture in Contemporary Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS505</span>
+                        <span class="course-title">Conservation and Restoration</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS506</span>
+                        <span class="course-title">Environmental Issues in Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item standard-priority">
+                        <span class="course-code">JS507</span>
+                        <span class="course-title">Comparative Literature Studies</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3rd Year 6th Semester -->
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h3>3rd Year, 6th Semester</h3>
+                    <p>Focus: Business & Research Skills</p>
+                </div>
+                <div class="course-list">
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS601</span>
+                        <span class="course-title">Trade Policy of Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS602</span>
+                        <span class="course-title">Social Science Research Methodology</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS603</span>
+                        <span class="course-title">Advanced Japanese Language</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS604</span>
+                        <span class="course-title">Japanese Intellectual History</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS605</span>
+                        <span class="course-title">Japan and China: Rivals and Partners</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS606</span>
+                        <span class="course-title">Japanese Corporate Culture</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS607</span>
+                        <span class="course-title">Japan and Asia-Pacific Region</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4th Year 7th Semester -->
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h3>4th Year, 7th Semester</h3>
+                    <p>Focus: Social Systems & Communication</p>
+                </div>
+                <div class="course-list">
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS701</span>
+                        <span class="course-title">Japanese Philosophy and Thoughts</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS702</span>
+                        <span class="course-title">Education and Socialisation in Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS703</span>
+                        <span class="course-title">Demography, Ageing in Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item standard-priority">
+                        <span class="course-code">JS704</span>
+                        <span class="course-title">Food Culture and Cuisine</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS705</span>
+                        <span class="course-title">Religion in Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item standard-priority">
+                        <span class="course-code">JS706</span>
+                        <span class="course-title">Comparative Archaeology</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS707</span>
+                        <span class="course-title">Advanced Japanese Writings</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4th Year 8th Semester -->
+            <div class="semester-card">
+                <div class="semester-header">
+                    <h3>4th Year, 8th Semester</h3>
+                    <p>Focus: Industry & Final Specialization</p>
+                </div>
+                <div class="course-list">
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS801</span>
+                        <span class="course-title">Tourism in Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS802</span>
+                        <span class="course-title">Agriculture of Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item medium-priority">
+                        <span class="course-code">JS803</span>
+                        <span class="course-title">Japanese Social Anthropology</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item high-priority">
+                        <span class="course-code">JS804</span>
+                        <span class="course-title">Industrial Development in Japan</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                    <div class="course-item standard-priority">
+                        <span class="course-code">JS805</span>
+                        <span class="course-title">Microscopic Analysis of Ceramics</span>
+                        <span class="course-credits">4 Cr</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="strategy-section">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Strategic Study Approach</h2>
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h4>High-Priority Courses Strategy</h4>
+                    <ul class="action-list">
+                        <li>Dedicate 60% of study time to business & language courses</li>
+                        <li>Form study groups for Japanese Business Management</li>
+                        <li>Connect course content to real business cases</li>
+                        <li>Seek additional resources from Japanese business publications</li>
+                        <li>Practice business Japanese daily outside coursework</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Language Progression Plan</h4>
+                    <ul class="action-list">
+                        <li>Target JLPT N4 by end of 2nd year</li>
+                        <li>Target JLPT N3 by end of 3rd year</li>
+                        <li>Target JLPT N2 by graduation</li>
+                        <li>Use language courses to build business vocabulary</li>
+                        <li>Practice speaking with Japanese exchange students</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Research & Project Excellence</h4>
+                    <ul class="action-list">
+                        <li>Choose Japan-Bangladesh business topics for projects</li>
+                        <li>Use Social Science Research Methodology for business research</li>
+                        <li>Build portfolio of business-focused academic work</li>
+                        <li>Collaborate with faculty on Japan business research</li>
+                        <li>Present findings at academic conferences</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Network & Experience Building</h4>
+                    <ul class="action-list">
+                        <li>Join DJS student organizations and lead initiatives</li>
+                        <li>Participate in Japan-related events and seminars</li>
+                        <li>Seek internships during summer breaks</li>
+                        <li>Build relationships with faculty specializing in economics</li>
+                        <li>Connect with Japanese business community in Dhaka</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="cgpa-tracker">
+            <h2>CGPA Improvement Roadmap</h2>
+            <div class="cgpa-grid">
+                <div class="cgpa-item">
+                    <h4>Current Semester Goal</h4>
+                    <p>3.6+ GPA to improve overall CGPA</p>
+                </div>
+                <div class="cgpa-item">
+                    <h4>2nd Year Target</h4>
+                    <p>3.65+ CGPA (Focus on business courses)</p>
+                </div>
+                <div class="cgpa-item">
+                    <h4>3rd Year Target</h4>
+                    <p>3.72+ CGPA (Leverage specialization)</p>
+                </div>
+                <div class="cgpa-item">
+                    <h4>Final Target</h4>
+                    <p>3.75+ CGPA for competitive MBA admission</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
